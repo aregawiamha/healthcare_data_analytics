@@ -1,0 +1,34 @@
+table insurance
+	lineageTag: 5c08aed1-ae51-4fa5-9cc6-5f9969728549
+
+	column 'Insurance ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: b96c2185-c64c-4930-9841-2b9eab4b4ef9
+		summarizeBy: none
+		sourceColumn: Insurance ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Insurance Provider'
+		dataType: string
+		lineageTag: f5638038-0ff3-4822-af63-cb85566b4a25
+		summarizeBy: none
+		sourceColumn: Insurance Provider
+
+		annotation SummarizationSetBy = Automatic
+
+	partition insurance = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Aregawi\Downloads\Healthcare Provide Dataset\Healthcare Provide Dataset\insurance.csv"),[Delimiter=",", Columns=2, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Insurance ID", Int64.Type}, {"Insurance Provider", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

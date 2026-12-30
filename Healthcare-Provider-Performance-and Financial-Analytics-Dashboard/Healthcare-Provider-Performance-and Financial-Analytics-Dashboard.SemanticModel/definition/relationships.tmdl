@@ -1,0 +1,37 @@
+relationship AutoDetected_5a85ca0e-1b47-400e-88b8-c75e002205c8
+	fromColumn: visits.'Patient ID'
+	toColumn: patients.'Patient ID'
+
+relationship AutoDetected_9fae4998-ba56-4e60-ab90-9283839ca391
+	fromColumn: visits.'Provider ID'
+	toColumn: providers.'Provider ID'
+
+relationship AutoDetected_1518be8c-d0c1-409c-bf80-20c1376bdad6
+	fromColumn: visits.'Department ID'
+	toColumn: departments.'Department ID'
+
+relationship AutoDetected_caf0931a-2eee-4968-8187-9dcb622f61b3
+	fromColumn: visits.'Diagnosis ID'
+	toColumn: diagnoses.'Diagnosis ID'
+
+relationship AutoDetected_dfe79a91-1350-437b-ac89-397964082a53
+	fromColumn: visits.'Procedure ID'
+	toColumn: procedures.'Procedure ID'
+
+relationship AutoDetected_58de19d9-af4e-445b-908f-a32fdc109e84
+	fromColumn: visits.'Insurance ID'
+	toColumn: insurance.'Insurance ID'
+
+relationship AutoDetected_9236fc8b-9401-45ac-a905-443501641a32
+	fromColumn: patients.'City ID'
+	toColumn: cities.'City ID'
+
+relationship 735588fa-d205-1110-a667-a0dc373971cc
+	fromColumn: visits.'Date of Visit'
+	toColumn: DateTable.Date
+
+relationship a346f449-7515-01c2-7432-02c180237317
+	isActive: false
+	fromColumn: visits.'Admitted Date'
+	toColumn: DateTable.Date
+

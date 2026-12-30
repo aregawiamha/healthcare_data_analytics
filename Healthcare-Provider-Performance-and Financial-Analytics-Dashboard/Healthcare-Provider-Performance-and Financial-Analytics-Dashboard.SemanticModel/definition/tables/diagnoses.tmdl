@@ -1,0 +1,34 @@
+table diagnoses
+	lineageTag: da585b28-f54d-496b-aa32-a1847cb0fe4e
+
+	column 'Diagnosis ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: eba663eb-30c2-4217-8cc7-b050f7afbe66
+		summarizeBy: none
+		sourceColumn: Diagnosis ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Diagnosis
+		dataType: string
+		lineageTag: e28bcdae-f940-421b-9fac-87713a4b846b
+		summarizeBy: none
+		sourceColumn: Diagnosis
+
+		annotation SummarizationSetBy = Automatic
+
+	partition diagnoses = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Aregawi\Downloads\Healthcare Provide Dataset\Healthcare Provide Dataset\diagnoses.csv"),[Delimiter=",", Columns=2, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Diagnosis ID", Int64.Type}, {"Diagnosis", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

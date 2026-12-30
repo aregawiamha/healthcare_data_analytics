@@ -1,0 +1,97 @@
+table DateTable
+	lineageTag: 22c4bea3-8fde-4deb-9544-7b005e1e8090
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: Short Date
+		lineageTag: 82d53235-a422-4587-ba2f-65280e9f57c5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		formatString: 0
+		lineageTag: e114b92c-4d6d-4ea7-b455-b32dc2e34598
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		lineageTag: ea444299-d76f-4fbc-9a6b-ae7d83776868
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+		sortByColumn: Monthnum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Monthnum
+		formatString: 0
+		lineageTag: 31b0a116-a32a-4d9c-816e-8089705a11bd
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Monthnum]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weekday
+		lineageTag: 50e7db2b-da46-4f1b-84de-525938df8a53
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Weekday]
+		sortByColumn: Weeknum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weeknum
+		formatString: 0
+		lineageTag: bcfc650b-6768-4e93-84dc-5f69396939df
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Weeknum]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Qtr
+		lineageTag: 95e548e3-87ab-466c-9d97-f64cc63fd99f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Qtr]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weektype
+		lineageTag: da177c09-2691-4bf1-bfbd-600a900c6d85
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Weektype]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DateTable = calculated
+		mode: import
+		source = ```
+				
+				ADDCOLUMNS(
+				 CALENDARAUTO(),
+				 "Year", Year([Date]),
+				 "Month", FORMAT([Date]," mmm"),
+				 "Monthnum", MONTH([Date]),
+				 "Weekday", FORMAT([Date], "ddd"),
+				 "Weeknum", WEEKDAY([Date]),
+				 "Qtr", "Q-"&FORMAT([Date], "Q"),
+				 "Weektype", IF(WEEKDAY([Date])=1 || WEEKDAY([Date])=7,
+				 "Weekend", "Weekday")
+				
+				 )
+				
+				
+				```
+
+	annotation PBI_Id = ceb813cb135c4ebeb752a0b4854424a9
+

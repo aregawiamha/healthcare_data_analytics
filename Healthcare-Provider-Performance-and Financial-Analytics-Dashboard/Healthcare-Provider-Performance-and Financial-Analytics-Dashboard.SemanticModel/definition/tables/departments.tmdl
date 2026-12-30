@@ -1,0 +1,34 @@
+table departments
+	lineageTag: d8ad38d6-72a8-4d39-9526-6ef7514c9e7e
+
+	column 'Department ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: b3a5a042-8016-4cdd-9ab3-264f150de230
+		summarizeBy: none
+		sourceColumn: Department ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: string
+		lineageTag: 93f24989-85d2-43fc-9aba-3270d153b4db
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	partition departments = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Aregawi\Downloads\Healthcare Provide Dataset\Healthcare Provide Dataset\departments.csv"),[Delimiter=",", Columns=2, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Department ID", Int64.Type}, {"Department", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

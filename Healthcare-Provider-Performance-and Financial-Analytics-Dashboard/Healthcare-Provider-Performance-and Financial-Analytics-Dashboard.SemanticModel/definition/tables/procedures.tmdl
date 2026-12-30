@@ -1,0 +1,34 @@
+table procedures
+	lineageTag: 7be62d72-2d8c-4157-bcd1-47e6c2d159e9
+
+	column 'Procedure ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 29ac8e54-40b7-41d3-a6c8-470eeb128474
+		summarizeBy: none
+		sourceColumn: Procedure ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Procedure
+		dataType: string
+		lineageTag: 9c45db4c-41fa-4b12-a35b-28a1120ba36d
+		summarizeBy: none
+		sourceColumn: Procedure
+
+		annotation SummarizationSetBy = Automatic
+
+	partition procedures = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Aregawi\Downloads\Healthcare Provide Dataset\Healthcare Provide Dataset\procedures.csv"),[Delimiter=",", Columns=2, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Procedure ID", Int64.Type}, {"Procedure", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,122 @@
+table 'DAX Calculation'
+	lineageTag: 4bcc8eb1-ae36-41af-b30b-0c763ce19c8e
+
+	measure 'Total Medication Cost' = SUM(visits[Medication Cost])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: Basic Measures
+		lineageTag: 4629ac07-f668-4e1b-8fb5-dad0863dfc28
+
+	measure 'Total Treatment Cost' = SUM(visits[Treatment Cost])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: Basic Measures
+		lineageTag: 92f88cbc-0816-43c1-b568-ed1a5a660fef
+
+	measure 'Total Insurance Covered' = SUM(visits[Insurance Coverage])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Basic Measures
+		lineageTag: 777f8f17-b09b-4a00-a1ac-1b51bd1fc6d6
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Total Room Charges' = SUMX(visits, Visits[Room Charges(daily rate)] * visits[Length of Stay])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: Basic Measures
+		lineageTag: f7e0e2d8-9bdc-44c7-bcfa-4f7945fcff64
+
+	measure 'Total Billing Amount' = [Total Medication Cost] + [Total Room Charges] +[Total Treatment Cost]
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: Basic Measures
+		lineageTag: 04660ee0-6f4d-4ebe-bd80-4741fa07b6de
+
+	measure Out-of-Pocket = [Total Billing Amount] - [Total Insurance Covered]
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: Basic Measures
+		lineageTag: 3a8b69f8-e499-4645-be5e-161ed90b8a44
+
+	measure 'Average Insurance Coverage' = AVERAGE(visits[Insurance Coverage])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Average Measures
+		lineageTag: c188b7fe-7e86-407c-995f-28b9837e27c7
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Average Length of Stay' = AVERAGE(visits[Length of Stay])
+		displayFolder: Average Measures
+		lineageTag: d7aaae2b-a0f4-42f1-bb6a-12ae607bc763
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Arerage Medication Cost' = AVERAGE(visits[Medication Cost])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Average Measures
+		lineageTag: afb28953-1c60-4790-b11c-b93419200596
+
+	measure 'Average Patient Satisfaction Score' = AVERAGE(visits[Patient Satisfaction Score])
+		displayFolder: Average Measures
+		lineageTag: 8b3b11f5-ca26-44e7-b82b-b9d095242da1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Treatment Cost' = AVERAGE(visits[Treatment Cost])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Average Measures
+		lineageTag: 63e994c6-fe91-4a76-9d7f-837c59bcb211
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Total Patients' = DISTINCTCOUNT(visits[Patient ID])
+		formatString: 0
+		lineageTag: a2bed03e-f31a-4068-863d-4cd162a4fa12
+
+	measure 'Average Billing Amount per visit' = DIVIDE([Total Billing Amount],[Total Patients])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Average Measures
+		lineageTag: b8511ba9-e8a9-4b13-b1e6-14420a3cd3f3
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Average Out-of-Pocket' = DIVIDE([Out-of-Pocket],[Total Patients])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Average Measures
+		lineageTag: a9f5ca0b-2d05-4833-bd5d-461f4c1e661d
+
+	measure 'Average Room Charge' = DIVIDE([Total Room Charges],[Total Patients])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 413a6870-c44d-4cf0-a325-d4dc5bb2484a
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure '% Procedure' = DIVIDE([Total Billing Amount],CALCULATE([Total Billing Amount], ALL(procedures[Procedure])))
+		formatString: 0%;-0%;0%
+		lineageTag: 453d134c-6350-425e-92f3-e48abb584383
+
+	measure 'Blank Measure' = 0
+		formatString: 0
+		lineageTag: 46211086-939e-460c-95da-7e8052818e4f
+
+	measure 'Active Department' = SELECTEDVALUE(departments[Department])
+		lineageTag: 03537aaa-b379-4e99-93be-e08edbaffff5
+
+	measure '% Department' = DIVIDE([Total Billing Amount],CALCULATE([Total Billing Amount], ALL(departments[Department])))
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 6822b629-d014-43d0-ab5a-b45b31e9ff40
+
+	column Column1
+		dataType: string
+		lineageTag: c160bdce-9b1c-488f-9e4b-42e9f36e2350
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'DAX Calculation' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

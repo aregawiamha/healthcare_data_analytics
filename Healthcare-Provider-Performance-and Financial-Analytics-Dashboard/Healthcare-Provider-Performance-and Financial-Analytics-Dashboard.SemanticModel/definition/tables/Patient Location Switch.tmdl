@@ -1,0 +1,48 @@
+table 'Patient Location Switch'
+	lineageTag: a22746f6-ed35-47e1-975a-9d20bef5dcab
+
+	column 'Patient Location Switch'
+		lineageTag: b9edc3b9-52d2-4ecf-abb6-be2402aef157
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Patient Location Switch Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Patient Location Switch Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Patient Location Switch Fields'
+		isHidden
+		lineageTag: 4acdfb6d-c3ed-4e7d-bf9f-1bd149668faa
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Patient Location Switch Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Patient Location Switch Order'
+		isHidden
+		formatString: 0
+		lineageTag: c04bdab3-e0ca-421d-8785-10560c0e460e
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Patient Location Switch' = calculated
+		mode: import
+		source =
+				{
+				    ("City", NAMEOF('cities'[City]), 0),
+				    ("State", NAMEOF('cities'[State]), 1)
+				}
+
+	annotation PBI_Id = 9d7e98af4bea4b9ea27e890d65b6283a
+

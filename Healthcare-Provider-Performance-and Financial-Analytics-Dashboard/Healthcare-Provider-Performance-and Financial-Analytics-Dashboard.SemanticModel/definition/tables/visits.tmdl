@@ -1,0 +1,209 @@
+table visits
+	lineageTag: 8306b0db-3a41-4400-b4ce-9963951defd4
+
+	column 'Date of Visit'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ce692b13-411e-448d-a7e9-9f7e054b941d
+		summarizeBy: none
+		sourceColumn: Date of Visit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Patient ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: a7ddbdab-dbaa-4f68-ad23-3e40176a177a
+		summarizeBy: none
+		sourceColumn: Patient ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Provider ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 20dfc20d-20ec-49b7-8961-65527076f215
+		summarizeBy: none
+		sourceColumn: Provider ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Department ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7ba48863-cc95-4394-8011-1faeb72c82da
+		summarizeBy: none
+		sourceColumn: Department ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Diagnosis ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: bbbd3e62-d5bb-40cc-b0d3-d77c05650674
+		summarizeBy: none
+		sourceColumn: Diagnosis ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Procedure ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 35eec8ae-b7e7-449e-acfd-2b5bbc03f3dc
+		summarizeBy: none
+		sourceColumn: Procedure ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Insurance ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 98236f4f-4e33-4872-9760-472390daeb70
+		summarizeBy: none
+		sourceColumn: Insurance ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Service Type'
+		dataType: string
+		lineageTag: 5e5eb630-9879-4b9f-81c1-bf7afb574b77
+		summarizeBy: none
+		sourceColumn: Service Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Treatment Cost'
+		dataType: int64
+		formatString: 0
+		lineageTag: ab97f5ba-a425-496d-80c7-f65b0e5bb6bf
+		summarizeBy: sum
+		sourceColumn: Treatment Cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Medication Cost'
+		dataType: int64
+		formatString: 0
+		lineageTag: bcdc2785-39af-4d31-9bbb-40d54a142d97
+		summarizeBy: sum
+		sourceColumn: Medication Cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Follow-Up Visit Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5c48aef1-9c8e-4997-912a-159fe7d2d8eb
+		summarizeBy: none
+		sourceColumn: Follow-Up Visit Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Patient Satisfaction Score'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5ee28b27-a3c6-4f7f-8bb6-e3b3fc7bdd0f
+		summarizeBy: sum
+		sourceColumn: Patient Satisfaction Score
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Referral Source'
+		dataType: string
+		lineageTag: b3693b53-7b36-4071-b1cd-f405475ab149
+		summarizeBy: none
+		sourceColumn: Referral Source
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Emergency Visit'
+		dataType: string
+		lineageTag: 63f494ca-c44e-4031-bea4-cb9ca1a5197e
+		summarizeBy: none
+		sourceColumn: Emergency Visit
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Payment Status'
+		dataType: string
+		lineageTag: bba86525-e9d9-4179-a6d3-8166de667c65
+		summarizeBy: none
+		sourceColumn: Payment Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Discharge Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c8ffc003-6f7a-498f-800a-1cf8deabd4f2
+		summarizeBy: none
+		sourceColumn: Discharge Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Admitted Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e582ebfc-e31e-4f32-9e58-b7b378a49c27
+		summarizeBy: none
+		sourceColumn: Admitted Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Room Type'
+		dataType: string
+		lineageTag: 62351204-9029-4166-ba46-451d7abd35ca
+		summarizeBy: none
+		sourceColumn: Room Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Insurance Coverage'
+		dataType: double
+		lineageTag: fb46f328-59a1-45cf-8fca-d3e2b741aadf
+		summarizeBy: sum
+		sourceColumn: Insurance Coverage
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Room Charges(daily rate)'
+		dataType: int64
+		formatString: 0
+		lineageTag: e01ae0ac-8a0d-4183-9bbd-fc10791ba1c2
+		summarizeBy: sum
+		sourceColumn: Room Charges(daily rate)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Length of Stay' = DATEDIFF(visits[Admitted Date], visits[Discharge Date],DAY)
+		formatString: 0
+		lineageTag: 1ba5d820-79dc-4903-b150-cd3d55c29b41
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition visits = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Aregawi\Downloads\Healthcare Provide Dataset\Healthcare Provide Dataset\visits.csv"),[Delimiter=",", Columns=20, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Date of Visit", type date}, {"Patient ID", Int64.Type}, {"Provider ID", Int64.Type}, {"Department ID", Int64.Type}, {"Diagnosis ID", Int64.Type}, {"Procedure ID", Int64.Type}, {"Insurance ID", Int64.Type}, {"Service Type", type text}, {"Treatment Cost", Int64.Type}, {"Medication Cost", Int64.Type}, {"Follow-Up Visit Date", type date}, {"Patient Satisfaction Score", Int64.Type}, {"Referral Source", type text}, {"Emergency Visit", type text}, {"Payment Status", type text}, {"Discharge Date", type text}, {"Admitted Date", type text}, {"Room Type", type text}, {"Insurance Coverage", type number}, {"Room Charges(daily rate)", Int64.Type}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Changed Type",{{"Discharge Date", type date}, {"Admitted Date", type date}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

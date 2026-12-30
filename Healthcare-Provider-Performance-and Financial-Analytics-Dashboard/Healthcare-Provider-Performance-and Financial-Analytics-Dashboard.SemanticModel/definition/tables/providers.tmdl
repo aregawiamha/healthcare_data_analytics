@@ -1,0 +1,67 @@
+table providers
+	lineageTag: 3b06dbf2-dd6d-4395-bcfd-dad93a134be6
+
+	column 'Provider ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7a468b6b-19a6-4cdd-85f0-0bce99c63814
+		summarizeBy: none
+		sourceColumn: Provider ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Provider Name'
+		dataType: string
+		lineageTag: 1ccdd38b-884d-4de3-b89f-800d5215fadc
+		summarizeBy: none
+		sourceColumn: Provider Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: 52d61a71-ca8b-48f8-b500-3976c70aee6c
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nationality
+		dataType: string
+		lineageTag: 5dd365a8-d15c-4142-b3cb-882064be8c77
+		summarizeBy: none
+		sourceColumn: Nationality
+
+		annotation SummarizationSetBy = Automatic
+
+	column Age
+		dataType: int64
+		formatString: 0
+		lineageTag: ffbca5ae-2794-4b9a-94c5-2fc71c1efa07
+		summarizeBy: none
+		sourceColumn: Age
+
+		annotation SummarizationSetBy = Automatic
+
+	column Image
+		dataType: string
+		lineageTag: 7d25b5c9-22e8-4002-bfe0-a1aa1fcaa1b0
+		summarizeBy: none
+		sourceColumn: Image
+
+		annotation SummarizationSetBy = Automatic
+
+	partition providers = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Aregawi\Downloads\Healthcare Provide Dataset\Healthcare Provide Dataset\providers.csv"),[Delimiter=",", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Provider ID", Int64.Type}, {"Provider Name", type text}, {"Gender", type text}, {"Nationality", type text}, {"Age", Int64.Type}, {"Image", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

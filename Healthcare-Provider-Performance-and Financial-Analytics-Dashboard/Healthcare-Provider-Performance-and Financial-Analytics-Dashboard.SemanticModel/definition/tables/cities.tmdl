@@ -1,0 +1,42 @@
+table cities
+	lineageTag: c4db1b93-5875-4e22-95e3-fe6a29fa7b3c
+
+	column 'City ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: a5c043c4-6084-414c-9e69-9427da090f8b
+		summarizeBy: none
+		sourceColumn: City ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 1302f8c0-ad16-4142-b135-6ffee941a07e
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: d93c8531-c1e3-4e09-8de6-702ae2f55eb6
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	partition cities = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Aregawi\Downloads\Healthcare Provide Dataset\Healthcare Provide Dataset\cities.csv"),[Delimiter=",", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"City ID", Int64.Type}, {"City", type text}, {"State", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
