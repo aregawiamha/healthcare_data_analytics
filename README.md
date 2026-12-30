@@ -7,7 +7,7 @@ Welcome to my Healthcare Data Analytics repository. This portfolio showcases end
 | Project | Domain | Tools Used | Description |
 | :--- | :--- | :--- | :--- |
 | [Healthcare Performance & Operational Insights](./Healthcare-Performance-and-Operational-Insights-Dashboard) | Hospital Operations & Revenue | Power BI, DAX, Power Query | Analyzes 500 patient encounters (Jan 2024 – Dec 2026), tracking completion/no-show rates, departmental volume, and collections ($565K billed vs. $428K collected). |
-| [Healthcare Provider Performance & Financial Analysis](./Healthcare-Provider-Performance-and-Financial-Analysis) | Financial & Clinical Analytics | Power BI, DAX, Geospatial Mapping | Evaluates $3M in total billing across UK cities/states, medical procedures, diagnoses, service types, and clinical departments. |
+| [Healthcare Provider Performance & Financial Analysis](./Healthcare-Provider-Performance-and%20Financial-Analytics-Dashboard) | Financial & Clinical Analytics | Power BI, DAX, Geospatial Mapping | Evaluates $3M in total billing across UK cities/states, medical procedures, diagnoses, service types, and clinical departments. |
 | [Hospital Readmission Prediction Model](./Hospital-Readmission-Prediction-Model) | Clinical Predictive Analytics | Python / SQL / Machine Learning | Predictive modeling project identifying high-risk patients and clinical drivers of hospital readmissions. |
 
 ---
