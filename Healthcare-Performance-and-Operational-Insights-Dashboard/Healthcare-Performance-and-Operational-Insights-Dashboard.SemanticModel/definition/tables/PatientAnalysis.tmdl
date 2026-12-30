@@ -1,0 +1,66 @@
+table PatientAnalysis
+	lineageTag: 7bb493e5-dd5b-4926-a6d7-e7dcdebdc5c9
+
+	column PatientID
+		dataType: double
+		lineageTag: 0ad4ffd2-cea3-4a76-bfe1-bc5cc258d13a
+		summarizeBy: none
+		sourceColumn: PatientID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Gender
+		dataType: string
+		lineageTag: f7fbc541-4364-4f32-86cb-cb2ad1638722
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: a9444a47-bfda-4087-9f77-872e0094e977
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: 180e1bb0-ed3e-4182-8837-e87821f15542
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column InsuranceProvider
+		dataType: string
+		lineageTag: 382f7e06-341a-4df3-9354-71ce31d916e7
+		summarizeBy: none
+		sourceColumn: InsuranceProvider
+
+		annotation SummarizationSetBy = Automatic
+
+	column RegistrationDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4708a5aa-093c-44b2-9698-8c0c359347cf
+		summarizeBy: none
+		sourceColumn: RegistrationDate
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PatientAnalysis = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-GD9O8SH\MSSQLSERVER2022", "Hospital data", [Query="#(lf)SELECT#(lf)    PatientID,#(lf)    Gender,#(lf)    City,#(lf)    State,#(lf)    InsuranceProvider,#(lf)    RegistrationDate#(lf)FROM dbo.Patient;"])
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

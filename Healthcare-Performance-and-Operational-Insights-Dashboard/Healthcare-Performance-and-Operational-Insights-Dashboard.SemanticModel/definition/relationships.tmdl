@@ -1,0 +1,8 @@
+relationship AutoDetected_f63dc6ce-b14a-45f3-b77c-22a93dff4394
+	fromColumn: DiagnosisAnalysis.EncounterID
+	toColumn: EncounterAnalysis.EncounterID
+
+relationship AutoDetected_182619ac-0af1-457b-bf73-5791b5d2be3d
+	fromColumn: EncounterAnalysis.PatientID
+	toColumn: PatientAnalysis.PatientID
+

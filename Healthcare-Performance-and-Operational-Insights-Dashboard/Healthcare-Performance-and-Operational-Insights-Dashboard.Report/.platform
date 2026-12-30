@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Healthcare-Performance-and-Operational-Insights-Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "91831e11-d8c5-9888-43f9-d70b732e35eb"
+  }
+}

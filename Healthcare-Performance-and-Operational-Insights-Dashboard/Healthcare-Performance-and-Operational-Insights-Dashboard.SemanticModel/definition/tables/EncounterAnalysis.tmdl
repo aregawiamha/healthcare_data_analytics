@@ -1,0 +1,278 @@
+table EncounterAnalysis
+	lineageTag: c325beae-e5dc-436d-bb21-5f22d2d9b9f9
+
+	measure 'Total Encounters' =
+			
+			DISTINCTCOUNT(EncounterAnalysis[EncounterID])
+		formatString: 0
+		lineageTag: 8d9bbf4b-ca0e-425d-9140-7d2f644834bd
+
+	measure 'Total Patients' =
+			
+			DISTINCTCOUNT(EncounterAnalysis[PatientID])
+		formatString: 0
+		lineageTag: 56c4c5c2-105f-4afb-a438-d54a64c1c542
+
+	measure 'Total Charges' =
+			
+			SUM(EncounterAnalysis[TotalCharges])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 29fdeb5a-750f-48e3-8752-af58ad988053
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Amount Collected' =
+			
+			SUM(EncounterAnalysis[AmountPaid])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: e40602d3-2d9c-4704-ad40-50efd7b00bdd
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Outstanding Balance' =
+			
+			[Total Charges] - [Amount Collected]
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 7c8233fa-428e-4092-ad2f-047e16e77132
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Completion Rate' =
+			
+			DIVIDE(
+			    CALCULATE(
+			        [Total Encounters],
+			        EncounterAnalysis[EncounterStatus] = "Completed"
+			    ),
+			    [Total Encounters],
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: ab6e5c58-5e3b-44fd-84cb-4c691b189050
+
+	measure 'No-show Rate' =
+			
+			DIVIDE(
+			    CALCULATE(
+			        [Total Encounters],
+			        EncounterAnalysis[EncounterStatus] = "No-show"
+			    ),
+			    [Total Encounters],
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 7fcd9d21-2fcc-4cc0-996f-bc2ccca21bed
+
+	column EncounterID
+		dataType: double
+		lineageTag: 3417aa10-c23f-4f82-aebc-c92ba83c3dbf
+		summarizeBy: none
+		sourceColumn: EncounterID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PatientID
+		dataType: double
+		lineageTag: 0ed4ea89-8cc5-437c-a0a1-dd5b83672f16
+		summarizeBy: none
+		sourceColumn: PatientID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Gender
+		dataType: string
+		lineageTag: 7ddd6a50-5d4a-425d-8568-ed57bfcda7a0
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 87b5d3dd-7226-4dba-8d53-00f7235c6040
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: 3b125cfa-6f0e-4181-b047-241bbe8b39b6
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column InsuranceProvider
+		dataType: string
+		lineageTag: 37874044-27ee-445d-be8b-949413d0e414
+		summarizeBy: none
+		sourceColumn: InsuranceProvider
+
+		annotation SummarizationSetBy = Automatic
+
+	column RegistrationDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6d9c62b7-db61-4f71-bcd4-21ea58621c21
+		summarizeBy: none
+		sourceColumn: RegistrationDate
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EncounterDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 58afa2fe-0c8a-4584-87bc-f06e68b08a23
+		summarizeBy: none
+		sourceColumn: EncounterDate
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DischargeDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e4b8fb1b-a772-4530-b701-220a42ea3b15
+		summarizeBy: none
+		sourceColumn: DischargeDate
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Department
+		dataType: string
+		lineageTag: de9fb468-3d3f-4464-8e29-5e5382a9b3da
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column Provider
+		dataType: string
+		lineageTag: baecfc65-b5be-4be9-b11e-55b7704787af
+		summarizeBy: none
+		sourceColumn: Provider
+
+		annotation SummarizationSetBy = Automatic
+
+	column VisitType
+		dataType: string
+		lineageTag: 5eab1a4c-3a23-4e6b-94a2-710c21dd71d6
+		summarizeBy: none
+		sourceColumn: VisitType
+
+		annotation SummarizationSetBy = Automatic
+
+	column EncounterStatus
+		dataType: string
+		lineageTag: ad20f6e7-09fb-4e69-86fa-a392d8bf4579
+		summarizeBy: none
+		sourceColumn: EncounterStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column LengthOfStayDays
+		dataType: int64
+		formatString: 0
+		lineageTag: 58336ab0-ba9c-44d8-84f9-15d3784110b1
+		summarizeBy: sum
+		sourceColumn: LengthOfStayDays
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalCharges
+		dataType: double
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 7d3ea587-bea8-4416-abd9-3af86f4e112d
+		summarizeBy: sum
+		sourceColumn: TotalCharges
+
+		annotation SummarizationSetBy = Automatic
+
+	column AmountPaid
+		dataType: double
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 3228462e-9f25-42e1-ab33-9ce99aa04b84
+		summarizeBy: sum
+		sourceColumn: AmountPaid
+
+		annotation SummarizationSetBy = Automatic
+
+	column OutstandingBalance
+		dataType: double
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: b2664d26-bedb-49d0-b662-5479e017b0c2
+		summarizeBy: sum
+		sourceColumn: OutstandingBalance
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year = YEAR(EncounterAnalysis[EncounterDate])
+		formatString: 0
+		lineageTag: 497058d4-cdc4-45d7-a08b-6fa228416508
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Nomber' = MONTH(EncounterAnalysis[EncounterDate])
+		formatString: 0
+		lineageTag: 8229a171-707f-4222-b67f-81c567e77fd0
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name' = FORMAT(EncounterAnalysis[EncounterDate], "MMM")
+		lineageTag: b581ae36-5a5e-4f9e-ac03-9cc0a97fbab9
+		summarizeBy: none
+		sortByColumn: 'Month Nomber'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthYear = FORMAT(EncounterAnalysis[EncounterDate], "MMM-YYYY")
+		lineageTag: 630f3855-f09a-4ddc-b705-88df96f68fa1
+		summarizeBy: none
+		sortByColumn: MonthYearSort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthYearSort = YEAR(EncounterAnalysis[EncounterDate]) * 100 + MONTH(EncounterAnalysis[EncounterDate])
+		isHidden
+		formatString: 0
+		lineageTag: 09726cd6-0211-4e41-8d9e-d8d087d2d5c8
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition EncounterAnalysis = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-GD9O8SH\MSSQLSERVER2022", "Hospital data", [Query="SELECT#(lf)    e.EncounterID,#(lf)    e.PatientID,#(lf)#(lf)    -- Patient information#(lf)    p.Gender,#(lf)    p.City,#(lf)    p.State,#(lf)    p.InsuranceProvider,#(lf)    p.RegistrationDate,#(lf)#(lf)    -- Encounter information#(lf)    e.EncounterDate,#(lf)    e.DischargeDate,#(lf)    e.Department,#(lf)    e.Provider,#(lf)    e.VisitType,#(lf)    e.EncounterStatus,#(lf)    e.LengthOfStayDays,#(lf)#(lf)    -- Financial information#(lf)    e.TotalCharges,#(lf)    e.AmountPaid,#(lf)#(lf)    -- Outstanding balance#(lf)    e.TotalCharges - e.AmountPaid AS OutstandingBalance#(lf)#(lf)FROM dbo.Encounter AS e#(lf)#(lf)INNER JOIN dbo.Patient AS p#(lf)    ON e.PatientID = p.PatientID;"])
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,111 @@
+table DiagnosisAnalysis
+	lineageTag: ca18efef-c6c7-42fd-b190-58869e26bf4d
+
+	column DiagnosisID
+		dataType: double
+		lineageTag: 9d960745-475f-4cd3-9d07-39368943be23
+		summarizeBy: count
+		sourceColumn: DiagnosisID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EncounterID
+		dataType: double
+		lineageTag: 39eb67bd-6f6c-4208-9aa8-7bdae9ca3531
+		summarizeBy: none
+		sourceColumn: EncounterID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DiagnosisCode
+		dataType: string
+		lineageTag: 1475cc34-d976-4519-a325-72e28fe6eaf7
+		summarizeBy: none
+		sourceColumn: DiagnosisCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column DiagnosisDescription
+		dataType: string
+		lineageTag: 3550893f-2fc4-48a7-9085-2eed59a1cdab
+		summarizeBy: none
+		sourceColumn: DiagnosisDescription
+
+		annotation SummarizationSetBy = Automatic
+
+	column DiagnosisCategory
+		dataType: string
+		lineageTag: 43715997-3990-49f4-b139-0760c6f8c2d9
+		summarizeBy: none
+		sourceColumn: DiagnosisCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsPrimaryDiagnosis
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f0dd5ac3-9ae7-4c4b-b92b-7656c72d9219
+		summarizeBy: none
+		sourceColumn: IsPrimaryDiagnosis
+
+		annotation SummarizationSetBy = Automatic
+
+	column PatientID
+		dataType: double
+		lineageTag: 69cdd622-52d3-4d3a-9575-ba7e7ae2bdfd
+		summarizeBy: count
+		sourceColumn: PatientID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EncounterDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6f24170f-0ab9-4134-bae6-9207f5da8363
+		summarizeBy: none
+		sourceColumn: EncounterDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: string
+		lineageTag: 1e52fb31-2718-4350-85bf-530817ada6c3
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column VisitType
+		dataType: string
+		lineageTag: ec58abd8-dd6e-4522-b282-34b47c818d45
+		summarizeBy: none
+		sourceColumn: VisitType
+
+		annotation SummarizationSetBy = Automatic
+
+	column EncounterStatus
+		dataType: string
+		lineageTag: 34f96a50-de0b-4be3-b733-170dda6eb38b
+		summarizeBy: none
+		sourceColumn: EncounterStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DiagnosisAnalysis = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-GD9O8SH\MSSQLSERVER2022", "Hospital data", [Query="SELECT#(lf)    d.DiagnosisID,#(lf)    d.EncounterID,#(lf)#(lf)    -- Diagnosis information#(lf)    d.DiagnosisCode,#(lf)    d.DiagnosisDescription,#(lf)    d.DiagnosisCategory,#(lf)    d.IsPrimaryDiagnosis,#(lf)#(lf)    -- Encounter context#(lf)    e.PatientID,#(lf)    e.EncounterDate,#(lf)    e.Department,#(lf)    e.VisitType,#(lf)    e.EncounterStatus#(lf)#(lf)FROM dbo.Diagnosis AS d#(lf)#(lf)INNER JOIN dbo.Encounter AS e#(lf)    ON d.EncounterID = e.EncounterID;"])
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Healthcare-Performance-and-Operational-Insights-Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "cc571986-e949-9f85-4388-63133a56a261"
+  }
+}
