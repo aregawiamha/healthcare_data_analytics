@@ -1,7 +1,6 @@
 # Healthcare Provider Performance & Financial Analytics Dashboard
 
-![Dashboard Preview](./dashboard-preview.png)
-
+![Dashboard Preview](./Healthcare-Provider-Performance-and%20Financial-Analytics-Dashboard.png)
 ## Project Overview
 This interactive financial and clinical analytics dashboard provides a comprehensive view of $3M in healthcare billing across procedures, diagnoses, service types, departments, and geographic locations in the United Kingdom. It enables healthcare executives and finance teams to analyze cost drivers, payer coverage, and patient out-of-pocket expenses.
 
