@@ -1,6 +1,6 @@
 # Healthcare Performance & Operational Insights Dashboard
 
-![Dashboard Preview](./dashboard-preview.png)
+![Dashboard Preview](./Healthcare-Performance-and-Operational-Insights-Dashboard.png)
 
 ## Project Overview
 This executive Power BI dashboard tracks outpatient and clinical operations across 500 encounters and 100 unique patients between January 1, 2024, and December 9, 2026. Designed for hospital operations and revenue cycle leaders, it monitors appointment adherence, departmental demand, and billing collection efficiency.
