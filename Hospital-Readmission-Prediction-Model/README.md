@@ -1,135 +1,85 @@
-# 🏥 Hospital Readmission Predictive Model
+# Hospital Readmission Prediction Model
 
-A data analytics and machine learning portfolio project designed to predict whether a patient will be readmitted to the hospital within **30 days of discharge** (`readmitted_30d`) using patient demographics, clinical history, laboratory results, and hospitalization details [0.1.1].
+## Project Overview
+This healthcare analytics and machine-learning project explores whether a hospital encounter is followed by a **readmission within 30 days of discharge**. Using patient demographics, medical history, encounter details, laboratory measurements, and discharge-related information, the project develops and compares classification models to identify patterns associated with readmission risk.
 
-> **⚠️ Disclaimer:** This project uses a **synthetic dataset** containing no real Protected Health Information (PHI). It is intended strictly for educational and portfolio demonstration purposes and must **not** be used for actual clinical decision-making or patient care [0.1.1].
+**Project type:** Healthcare Analytics | Exploratory Data Analysis | Predictive Machine Learning
 
----
+> **Data and use disclaimer:** This project uses a synthetic dataset and contains no real patient information. It is intended for educational and portfolio demonstration only. The model is not clinically validated and must not be used to make decisions about patient care.
 
-## 📋 Table of Contents
-- [Project Overview](#-project-overview)
-- [Dataset Overview](#-dataset-overview)
-- [Key Exploratory Findings](#-key-exploratory-findings)
-- [Methodology & Pipeline](#-methodology--pipeline)
-- [Model Performance](#-model-performance)
-- [Top Predictive Features](#-top-predictive-features)
-- [Tech Stack & Installation](#-tech-stack--installation)
-- [Future Improvements](#-future-improvements)
+## Objectives
+- Explore patient demographics and hospitalization characteristics.
+- Examine patterns and factors associated with 30-day readmission.
+- Assess missing data and prepare features for machine learning.
+- Train and compare classification models.
+- Evaluate model performance and review important predictors.
 
----
+## Dataset
+The notebook analyzes **10,000 hospital encounters** with **28 original columns**. The target variable is `readmitted_30d`:
 
-## 🎯 Project Overview
-30-day hospital readmissions are a critical healthcare quality metric and cost driver. The goal of this project is to build an end-to-end classification workflow—from exploratory data analysis (EDA) and missing-data imputation to leak-free model evaluation—to flag high-risk discharges for targeted follow-up [0.1.1].
+- `1` — readmitted within 30 days.
+- `0` — not readmitted within 30 days.
 
-**Core Objectives:**
-1. Analyze patient demographics, comorbidities, and hospitalization patterns [0.1.1].
-2. Engineer domain-relevant risk indicators from clinical and utilization history [0.1.1].
-3. Prevent data leakage by splitting train and test sets at the **patient level** (`patient_id`) [0.1.1].
-4. Benchmark multiple classifiers using imbalance-aware metrics (ROC AUC, PR AUC, Recall, and F1-Score) [0.1.1].
+Features include age, sex, race, insurance, admission type, length of stay, prior admissions and emergency department visits, chronic conditions, discharge disposition, medication count, follow-up scheduling, social support, distance to hospital, and clinical measurements such as A1C, creatinine, hemoglobin, and systolic blood pressure.
 
----
+The dataset contains 1,499 readmissions (approximately **15.0%**) and 8,501 non-readmissions (approximately **85.0%**).
 
-## 📊 Dataset Overview
-The dataset (`hospital_readmission_dataset.csv`) contains **10,000 hospital encounters** across **28 columns** [0.1.1].
+## Tools and Technologies
+- Python
+- pandas and NumPy
+- Matplotlib and Seaborn
+- scikit-learn
+- Jupyter Notebook
 
-* **Target Variable (`readmitted_30d`):**
-  * `0` (Not Readmitted): **8,501 encounters (85.0%)** [0.1.1]
-  * `1` (Readmitted within 30 days): **1,499 encounters (15.0%)** [0.1.1]
-* **Feature Categories:**
-  * **Identifiers:** `encounter_id`, `patient_id` [0.1.1]
-  * **Demographics & Social:** `age`, `sex`, `race`, `insurance`, `social_support`, `distance_to_hospital_miles` [0.1.1]
-  * **Hospitalization & Utilization:** `admission_type`, `emergency_admission`, `length_of_stay_days`, `prior_admissions_6mo`, `ed_visits_6mo`, `discharge_disposition`, `discharge_day`, `medication_count`, `followup_scheduled` [0.1.1]
-  * **Chronic Conditions:** `chronic_conditions_count`, `diabetes`, `heart_failure`, `copd`, `chronic_kidney_disease`, `cancer` [0.1.1]
-  * **Lab Results & Vitals:** `a1c`, `creatinine`, `hemoglobin`, `systolic_bp` [0.1.1]
+## Project Workflow
+1. Load and inspect the dataset, including data types, duplicates, missing values, and target distribution.
+2. Perform exploratory analysis of readmission patterns by age, prior admissions, length of stay, and chronic conditions.
+3. Engineer additional indicators for multiple chronic conditions, frequent prior admissions, and longer hospital stays.
+4. Split the data into training and test sets by patient using `GroupShuffleSplit`, keeping each patient's encounters together.
+5. Build preprocessing pipelines using median imputation and scaling for numeric features, and most-frequent imputation and one-hot encoding for categorical features.
+6. Train and compare Logistic Regression, Decision Tree, and Random Forest classifiers.
+7. Evaluate models using accuracy, precision, recall, F1 score, ROC AUC, PR AUC, ROC curves, and a confusion matrix.
+8. Examine Random Forest feature importance.
 
-### Missing Data Summary
-Five features contained missing values, which were handled inside the `scikit-learn` preprocessing pipeline [0.1.1]:
-| Feature | Missing Count | Missing % | Imputation Strategy |
-| :--- | :---: | :---: | :--- |
-| `a1c` | 1,808 | 18.08% | Median [0.1.1] |
-| `social_support` | 781 | 7.81% | Most Frequent [0.1.1] |
-| `creatinine` | 677 | 6.77% | Median [0.1.1] |
-| `hemoglobin` | 611 | 6.11% | Median [0.1.1] |
-| `distance_to_hospital_miles` | 429 | 4.29% | Median [0.1.1] |
+## Model Results
 
----
+| Model | ROC AUC |
+|---|---:|
+| Logistic Regression | **0.700** |
+| Random Forest | 0.689 |
+| Decision Tree | 0.641 |
 
-## 🔍 Key Exploratory Findings
-Descriptive analysis revealed higher 30-day readmission rates among patients diagnosed with chronic conditions compared to those without [0.1.1]:
-* **Heart Failure:** **25.3%** readmitted vs. 13.3% without [0.1.1]
-* **Chronic Kidney Disease:** **23.1%** readmitted vs. 14.2% without [0.1.1]
-* **COPD:** **20.4%** readmitted vs. 14.4% without [0.1.1]
-* **Diabetes:** **18.8%** readmitted vs. 13.6% without [0.1.1]
-* **Cancer:** **17.6%** readmitted vs. 14.8% without [0.1.1]
+Logistic Regression achieved the highest ROC AUC in the notebook's comparison. It was also selected for the confusion-matrix analysis by the notebook's average-precision-based selection step.
 
----
+For Logistic Regression, the reported test-set metrics were:
 
-## 🧠 Methodology & Pipeline
+| Metric | Result |
+|---|---:|
+| Accuracy | 65.4% |
+| Precision | 23.3% |
+| Recall | 63.5% |
+| F1 score | 34.1% |
 
-1. **Feature Engineering:**
-   * Created age brackets (`age_group`: `18-30`, `31-45`, `46-60`, `61-75`, `76+`) [0.1.1].
-   * Engineered binary clinical risk flags:
-     * `multiple_chronic_conditions`: `chronic_conditions_count >= 3` [0.1.1]
-     * `high_prior_admissions`: `prior_admissions_6mo >= 2` [0.1.1]
-     * `long_hospital_stay`: `length_of_stay_days >= 7` [0.1.1]
-2. **Leak-Free Train/Test Split:**
-   * Used `GroupShuffleSplit` (`test_size=0.20`, `random_state=42`) grouped by `patient_id` so all encounters for a given patient remain exclusively in either the training or test set (2,021 test encounters) [0.1.1].
-   * Dropped `encounter_id` and `patient_id` prior to training [0.1.1].
-3. **Preprocessing (`ColumnTransformer`):**
-   * **Numeric Pipeline:** `SimpleImputer(strategy='median')` $\rightarrow$ `StandardScaler()` [0.1.1]
-   * **Categorical Pipeline:** `SimpleImputer(strategy='most_frequent')` $\rightarrow$ `OneHotEncoder(handle_unknown='ignore')` [0.1.1]
-4. **Class Imbalance Handling:**
-   * Applied `class_weight='balanced'` across all classifiers to account for the 15% positive readmission rate [0.1.1].
+The model identified approximately 63.5% of actual readmissions, but its precision of 23.3% indicates that many encounters flagged as high risk were not followed by a readmission. These results suggest moderate ability to distinguish readmission risk and a meaningful false-positive trade-off. The notebook output does not provide the numerical PR AUC values, so they are not listed here.
 
----
+## Interpretation of Findings
 
-## 📈 Model Performance
-Three classifiers were trained and evaluated on the held-out patient-grouped test set (2,021 encounters) [0.1.1]:
+The descriptive analysis showed higher readmission rates among encounters involving certain chronic conditions:
 
-| Model | ROC AUC | Selected By PR AUC |
-| :--- | :---: | :---: |
-| **Logistic Regression** (`max_iter=1000`, `class_weight='balanced'`) | **0.700** | ✅ **Best Model** [0.1.1] |
-| Random Forest (`n_estimators=200`, `max_depth=10`, `class_weight='balanced'`) | 0.689 | — [0.1.1] |
-| Decision Tree (`max_depth=6`, `class_weight='balanced'`) | 0.641 | — [0.1.1] |
+- Heart failure: **25.3%** with the condition versus 13.3% without.
+- Chronic kidney disease: **23.1%** versus 14.2%.
+- COPD: **20.4%** versus 14.4%.
+- Diabetes: **18.8%** versus 13.6%.
+- Cancer: **17.6%** versus 14.8%.
 
-### Selected Model Breakdown: Logistic Regression
-Selected via highest **Average Precision (PR AUC)**, Logistic Regression achieved the following confusion matrix and classification metrics on the test set [0.1.1]:
-* **Confusion Matrix:** `1,141` True Negatives | `595` False Positives | `104` False Negatives | `181` True Positives [0.1.1]
-* **Recall (Sensitivity):** **63.5%** (captured ~64% of actual 30-day readmissions) [0.1.1]
-* **Precision:** **23.3%** [0.1.1]
-* **F1-Score:** **34.1%** [0.1.1]
-* **Accuracy:** **65.4%** [0.1.1]
+In the Random Forest feature-importance analysis, age was the most important listed feature (0.121), followed by distance to hospital (0.065), creatinine (0.063), systolic blood pressure (0.062), hemoglobin (0.058), and A1C (0.057). Feature importance reflects a feature's contribution to the fitted model; it does not show whether the feature increases or decreases risk and does not establish causation.
 
----
+Overall, Logistic Regression performed best by ROC AUC, while its precision and recall show that the model's risk predictions would need careful review and further improvement before any practical use.
 
-## 🔑 Top Predictive Features
-Feature importance extracted from the fitted **Random Forest** pipeline highlighted the strongest contributors to readmission risk [0.1.1]:
-1. `age` (**0.121**) [0.1.1]
-2. `distance_to_hospital_miles` (**0.065**) [0.1.1]
-3. `creatinine` (**0.063**) [0.1.1]
-4. `systolic_bp` (**0.062**) [0.1.1]
-5. `hemoglobin` (**0.058**) [0.1.1]
-6. `a1c` (**0.057**) [0.1.1]
-7. `medication_count` (**0.048**) [0.1.1]
-8. `length_of_stay_days` (**0.047**) [0.1.1]
-9. `age_group_76+` (**0.039**) [0.1.1]
-10. `ed_visits_6mo` (**0.032**) [0.1.1]
+## Conclusion
 
----
+This project demonstrates an end-to-end workflow for analyzing synthetic hospital encounter data and predicting 30-day readmission. Logistic Regression achieved the strongest ROC AUC among the three evaluated models (0.700), with 63.5% recall and 23.3% precision. The analysis highlighted age, selected clinical measurements, distance to hospital, prior healthcare use, and chronic conditions as relevant patterns or model predictors.
 
-## ⚙️ Tech Stack & Installation
+The results are useful for demonstrating healthcare data analysis and classification techniques, but they are not sufficient for clinical deployment. Future work could include tuning the classification threshold, assessing probability calibration, evaluating performance across patient subgroups, and validating the approach on independent real-world data. Any future clinical application would require rigorous validation and appropriate clinical oversight.
 
-**Environment & Libraries:**
-* Python 3.12 [0.1.1]
-* `pandas` (2.1.3) & `numpy` (1.26.2) [0.1.1]
-* `scikit-learn` (1.3.2) & `scipy` (1.11.4) [0.1.1]
-* `matplotlib` (3.8.2) & `seaborn` (0.13.1) [0.1.1]
-* `joblib` (1.3.2) [0.1.1]
-
-**Setup:**
-```bash
-git clone <your-repo-url>
-cd hospital-readmission-prediction
-pip install pandas numpy matplotlib seaborn scikit-learn scipy joblib
-jupyter notebook
 
