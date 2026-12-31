@@ -51,6 +51,8 @@ The dataset contains 1,499 readmissions (approximately **15.0%**) and 8,501 non-
 
 Logistic Regression achieved the highest ROC AUC in the notebook's comparison. It was also selected for the confusion-matrix analysis by the notebook's average-precision-based selection step.
 
+![Alt text](ROC Curve.png)
+
 For Logistic Regression, the reported test-set metrics were:
 
 | Metric | Result |
@@ -61,6 +63,7 @@ For Logistic Regression, the reported test-set metrics were:
 | F1 score | 34.1% |
 
 The model identified approximately 63.5% of actual readmissions, but its precision of 23.3% indicates that many encounters flagged as high risk were not followed by a readmission. These results suggest moderate ability to distinguish readmission risk and a meaningful false-positive trade-off. The notebook output does not provide the numerical PR AUC values, so they are not listed here.
+![Alt text](Confusion Matrix.png]
 
 ## Interpretation of Findings
 
