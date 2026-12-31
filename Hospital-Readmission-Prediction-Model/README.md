@@ -78,7 +78,7 @@ The descriptive analysis showed higher readmission rates among encounters involv
 
 In the Random Forest feature-importance analysis, age was the most important listed feature (0.121), followed by distance to hospital (0.065), creatinine (0.063), systolic blood pressure (0.062), hemoglobin (0.058), and A1C (0.057). Feature importance reflects a feature's contribution to the fitted model; it does not show whether the feature increases or decreases risk and does not establish causation.
 
-Overall, Logistic Regression performed best by ROC AUC, while its precision and recall show that the model's risk predictions would need careful review and further improvement before any practical use.
+Overall, Logistic Regression performed best by ROC AUC, while its precision and recall show that the model's risk predictions would need careful review and further improvement.
 
 ## Conclusion
 
