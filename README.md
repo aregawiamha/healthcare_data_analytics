@@ -6,9 +6,9 @@ Welcome to my Healthcare Data Analytics repository. These projects showcase end-
 
 | Project | Domain | Tools Used | Description |
 | :--- | :--- | :--- | :--- |
-| [Healthcare Performance & Operational Insights](./Healthcare-Performance-and-Operational-Insights-Dashboard) | Hospital Operations & Revenue | Microsoft Excel, SQL Server, Power BI Desktop,Power Query, DAX,Power BI service  | Analyzes 500 patient encounters (Jan 2024 – Dec 2026), tracking completion/no-show rates, departmental volume, and collections ($565K billed vs. $428K collected). |
+| [Healthcare Performance & Operational Insights](./Healthcare-Performance-and-Operational-Insights-Dashboard) | Hospital Operations & Revenue | Microsoft Excel, SQL Server, Power BI Desktop, Power Query, DAX, Power BI service  | Analyzes 500 patient encounters (Jan 2024 – Dec 2026), tracking completion/no-show rates, departmental volume, and collections ($565K billed vs. $428K collected). |
 | [Healthcare Provider Performance & Financial Analytics](./Healthcare-Provider-Performance-and%20Financial-Analytics-Dashboard) | Financial & Clinical Analytics | Microsoft Excel, Power BI Desktop, Power Query, DAX, Power BI service  | Evaluates $3M in total billing across cities/states, medical procedures, diagnoses, service types, and clinical departments. |
-| [Hospital Readmission Prediction Model](./Hospital-Readmission-Prediction-Model) | Clinical Predictive Analytics |Microsoft Excel, Python, Visual Studio, JupyterNotebook | Predictive modeling project identifying high-risk patients and clinical drivers of hospital readmissions. |
+| [Hospital Readmission Prediction Model](./Hospital-Readmission-Prediction-Model) | Clinical Predictive Analytics |Microsoft Excel, Python, Visual Studio, Jupyter Notebook | Predictive modeling project identifying high-risk patients and clinical drivers of hospital readmissions. |
 
 ---
 
